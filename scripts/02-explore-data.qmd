@@ -10,9 +10,10 @@ execute:
 ---
 
 # 01 Set up the environment ----
-!!!Remember to first pull the latest changes from the Github repository 
-run the setup script for user-defined functions and Google Sheets authentication
-and install additional libraries if needed 
+
+!!!Remember to first pull the latest changes from the Github repository run the setup script for user-defined functions and Google Sheets authentication and install additional libraries if needed
+The functions come from the setup script. 
+
 ```{r}
 source("scripts/01-setup.R")
 gsheets_auth() # authenticate google sheets access, this will open a browser window for authentication if not already authenticated, note this function is defined in script 01-setup.r
@@ -22,9 +23,9 @@ gsheets_auth() # authenticate google sheets access, this will open a browser win
 
 ```
 
-# 03 read the data from a  google sheets database
-The database link is the url to the google sheets database (not a published csv file anymore)
-You can only read databases that you have access to, so make sure to use the correct google account that has access to the database.
+# 03 read the data from a google sheets database
+
+The database link is the url to the google sheets database (not a published csv file anymore) You can only read databases that you have access to, so make sure to use the correct google account that has access to the database.
 
 ```{r}
 # define the link to the google sheets database (test in your browser for if it is correct)
@@ -35,6 +36,9 @@ data <- read_gsdb(database_link, sheets=c("DimTransect", "DimSection", "FactSect
 ```
 
 # combine the tables through a relational database join
+
+## Join the tables
+
 ```{r}
 # list the tables in the database
 names(data) 
@@ -52,8 +56,8 @@ alldata<- data$FactSectionAnimals |>
 names(alldata)
 ```
 
-
 # 03 analyse the data
+
 Make a table that shows the total count of animals per species, sorted in descending order.
 
 ```{r}
@@ -65,4 +69,4 @@ sumtable<-alldata |>
 sumtable
 ```
 
-Thomson's gazelle is the most abundant species in the dataset, followed by wildebeest and the sheep. The least abundant species is impala. 
+Thomson's gazelle is the most abundant species in the dataset, followed by wildebeest and the sheep. The least abundant species is impala. This helps to see which species I need to put in a graph.
