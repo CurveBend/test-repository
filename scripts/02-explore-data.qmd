@@ -12,7 +12,7 @@ execute:
 # 01 Set up the environment ----
 
 !!!Remember to first pull the latest changes from the Github repository run the setup script for user-defined functions and Google Sheets authentication and install additional libraries if needed
-The functions come from the setup script. 
+The functions come from the setup script.
 
 ```{r}
 source("scripts/01-setup.R")
@@ -42,6 +42,7 @@ data <- read_gsdb(database_link, sheets=c("DimTransect", "DimSection", "FactSect
 ```{r}
 # list the tables in the database
 names(data) 
+data$FactSectionAnimals # inspect data
 # show the names of the variables in a fact table
 names(data$FactSectionAnimals) # list variables
 # use a sequential join to combine the tables, starting with the fact table and then joining the dimension tables
